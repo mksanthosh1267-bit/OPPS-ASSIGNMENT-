@@ -1,0 +1,50 @@
+import java.util.ArrayList;
+
+class Item {
+    String name;
+    double price;
+    int quantity;
+
+    public Item(String name, double price, int quantity) {
+        this.name = name;
+        this.price = price;
+        this.quantity = quantity;
+    }
+}
+
+class Cart {
+    private ArrayList<Item> items;
+
+    public Cart() {
+        items = new ArrayList<>();
+    }
+
+    public void addItem(String name, double price, int quantity) {
+        items.add(new Item(name, price, quantity));
+    }
+
+    public double calculateTotal() {
+        double total = 0;
+        for (Item item : items) {
+            total += item.price * item.quantity;
+        }
+        return total;
+    }
+
+    public double applyDiscount(double discountPercent) {
+        double total = calculateTotal();
+        double discountAmount = total * (discountPercent / 100);
+        return total - discountAmount;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Cart cart = new Cart();
+        cart.addItem("Book", 200, 2);   // 2 books at 200 each
+        cart.addItem("Pen", 20, 5);     // 5 pens at 20 each
+
+        System.out.println("Total Cost: " + cart.calculateTotal());
+        System.out.println("After 10% Discount: " + cart.applyDiscount(10));
+    }
+}
